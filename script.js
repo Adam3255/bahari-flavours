@@ -8,32 +8,32 @@ const spice = (name, cents, alias = "") => ({
 const catalog = {
   "brazilian-steak-seasoning": spice("Brazilian Steak Seasoning", 500),
   "cajun-seasoning": spice("Cajun Seasoning", 500),
-  "chai-masala": {name: "Chai Tea Masala", alias: "Chai Masala", group: "spices",
+  "chai-masala": {name: "Chai Masala", alias: "Chai Tea Masala", group: "spices",
     options: [[700, "4 oz bottle"], [1200, "8 oz bottle"]]},
   "creole-seasoning": spice("Creole Seasoning", 500),
   "curry-seasoning": spice("Curry Seasoning", 600),
-  "dhana-jeero-mix": spice("Cumin/Coriander Mix", 400, "Dhana Jeero Mix"),
-  "fish-masala": spice("Fish Seasoning", 600, "Fish Masala"),
+  "dhana-jeero-mix": spice("Dhana Jeero Mix", 400, "Cumin/Coriander Mix"),
+  "fish-masala": spice("Fish Masala", 600, "Fish Seasoning"),
   "garam-masala": spice("Garam Masala", 400),
   "karahi-gosht-masala": spice("Karahi Gosht Masala", null),
   "kitchen-king-masala": spice("Kitchen King Masala", 500),
   "lemon-pepper-seasoning": spice("Lemon Pepper Seasoning", 400),
-  "moroccan-spice-blend": spice("Moroccan Spice Blend", 600, "Moroccan Spice Seasoning"),
+  "moroccan-spice-blend": spice("Moroccan Spice Seasoning", 600, "Moroccan Spice Blend"),
   "shish-kabab-seasoning": spice("Shish Kabab Seasoning", 600),
   "smoky-mango-rub": spice("Smoky Mango Rub", 600),
   "tandoori-masala": spice("Tandoori Masala", 500),
   "tex-mex-seasoning": spice("Tex-Mex Seasoning", 500),
   "tikka-masala": spice("Tikka Masala", 500),
   "turmeric-powder": spice("Turmeric Powder", 400),
-  "chevdo": {name: "Chevdo", alias: "Spiced lentil mix", group: "snacks", options: [[800, "500 g container"]]},
+  "chevdo": {name: "Chevdo (spiced lentil mix)", alias: "Spiced Lentil Snack Mix (Chevdo)", group: "snacks", options: [[800, "500 g container"]]},
   "lemon-chili-peanuts": {name: "Lemon-Chili Peanuts", group: "snacks", options: [[null, ""]]},
   "thepla": {name: "Thepla", group: "snacks", options: [[75, "per piece"]]},
-  "pera": {name: "Pera", alias: "Penda / Peda", group: "sweets", options: [[100, "per piece"]], deal: {count: 6, cents: 500}}
+  "pera": {name: "Pera/Penda/Peda", alias: "Pera", group: "sweets", options: [[100, "per piece"]], deal: {count: 6, cents: 500}}
 };
 
 const money = cents => cents == null ? "N/A" : "$" + (cents / 100).toFixed(2);
 const dealText = p => p.deal ? p.deal.count + " for " + money(p.deal.cents) : "";
-const label = p => p.name + (p.alias ? " <small>" + p.alias + "</small>" : "");
+// The alternate names from the price sheet are search terms only.
 
 function setupProducts() {
   const groups = [...document.querySelectorAll(".group")];
@@ -48,7 +48,7 @@ function setupProducts() {
     const prices = p.options.map(([cents, size]) =>
       '<span>' + money(cents) + ' <small>' + (size || "Ask for price") + '</small></span>');
     if (p.deal) prices.push("<span>" + dealText(p) + "</span>");
-    item.querySelector("summary").innerHTML = '<span>' + label(p) +
+    item.querySelector("summary").innerHTML = '<span>' + p.name +
       '</span><span class="prices">' + prices.join("") + '</span>';
     item.addEventListener("toggle", () => {
       if (item.open) {
@@ -111,7 +111,7 @@ function setupOrder() {
       for (const [cents, size] of p.options) {
         const name = p.name + (size ? ", " + size : "");
         const row = table.tBodies[0].insertRow();
-        row.innerHTML = '<td><label><input type="checkbox" class="pick"><span>' + label(p) +
+        row.innerHTML = '<td><label><input type="checkbox" class="pick"><span>' + p.name +
           '</span></label></td><td>' + money(cents) + '<small>' + (size || "Ask for price") +
           '</small><small>' + dealText(p) + '</small></td><td><input type="number" aria-label="Quantity for ' +
           name + '" min="1" step="1" value="1" required disabled></td>';
