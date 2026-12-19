@@ -2,36 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Bahari Products</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | Bahari Flavours</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-<nav>
-  <a href="index.html">Home</a>
-  <a href="products.html">Products</a> <!-- refrenced the different buttons-->
-  <a href="order.html">Order</a>
-</nav>
-
-<div class="container"> 
-  <h2>Our Products</h2>
-  <div class="jump">
-    <a href="#spices">Spices and Seasonings</a>
-    <a href="#snacks">Indian Snacks</a>
-    <a href="#sweets">Indian Sweets</a>
+<header class="mast">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="bahari-logo.png" alt="Bahari Flavours home" width="150" height="69"></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="order.html">Order</a>
+    </nav>
   </div>
-
-  <h3 class="category" id="spices">Spices and Seasonings</h3>
-  <div class="grid">
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Brazilian Steak Seasoning</h3>
-        <p class="price">$5.00 <span>4 oz bottle</span></p>
-      </div>
-      <div class="product-body">
-        <p>A bold, churrasco-style flavour. Designed for grilling, roasting, and everyday cooking. Perfect for steaks, chicken, seafood, vegetables, marinades.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+</header>
+<main class="wrap catalog">
+  <div class="catalog-head">
+    <h1>Our Products</h1>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="search" placeholder="Search products" aria-label="Search products">
+    </label>
+  </div>
+  <div class="filters" aria-label="Product categories" role="group">
+    <button data-group="all" aria-pressed="true">All</button>
+    <button data-group="spices" aria-pressed="false">Spices</button>
+    <button data-group="snacks" aria-pressed="false">Snacks</button>
+    <button data-group="sweets" aria-pressed="false">Sweets</button>
+  </div>
+  <p class="hint" role="status">Select a product to see ingredients and available uses.</p>
+  <noscript>Turn on JavaScript for prices, search and category filters.</noscript>
+  <section id="spices" class="group">
+    <h2>Spices and Seasonings</h2>
+    <div class="items">
+      <details id="brazilian-steak-seasoning" class="item" name="product">
+        <summary>Brazilian Steak Seasoning</summary>
+        <div class="description">
+          <p>A bold, churrasco-style flavour. Designed for grilling, roasting, and everyday cooking. Perfect for steaks, chicken, seafood, vegetables, marinades.</p>
           <p><strong>Ingredients:</strong> salt, black pepper, garlic powder, onion powder, paprika, oregano, parsley, cumin, red pepper flakes.</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -39,19 +47,12 @@
             <li><strong>Seasoning:</strong> Use as a finishing sprinkle on grilled dishes</li>
             <li><strong>Marinade Base:</strong> Blend with oil, lime and garlic for a quick flavour infusion</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Cajun Seasoning</h3>
-        <p class="price">N/A</p>
-      </div>
-      <div class="product-body">
-        <p>Fiery, smoky, and full of southern soul. It brings bold flavours of Louisiana straight to your kitchen. It creates a deep, savoury profile that transforms everyday dishes into spicy, flavour-packed favourites.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="cajun-seasoning" class="item" name="product">
+        <summary>Cajun Seasoning</summary>
+        <div class="description">
+          <p>Fiery, smoky, and full of southern soul. It brings bold flavours of Louisiana straight to your kitchen. It creates a deep, savoury profile that transforms everyday dishes into spicy, flavour-packed favourites.</p>
           <p><strong>Ingredients:</strong> Paprika, cayenne pepper, garlic powder, onion powder, thyme, oregano</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -60,20 +61,12 @@
             <li><strong>One-pot meals:</strong> Add 1 – 2 tsp to rice, stews, or pasta for Cajun depth</li>
             <li><strong>Finishing Sprinkle:</strong> Add a pinch to cooked dishes for extra heat and aroma</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Chai Masala</h3>
-        <p class="price">$7.00 <span>4 oz bottle</span></p>
-        <p class="price">$12.00 <span>8 oz bottle</span></p>
-      </div>
-      <div class="product-body">
-        <p>Fragrant, warming, and beautifully balanced. It captures the soulful essence of traditional spiced tea. It creates a rich, aromatic profile that transforms everyday chai into a deeply comforting experience.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="chai-masala" class="item" name="product">
+        <summary>Chai Masala</summary>
+        <div class="description">
+          <p>Fragrant, warming, and beautifully balanced. It captures the soulful essence of traditional spiced tea. It creates a rich, aromatic profile that transforms everyday chai into a deeply comforting experience.</p>
           <p><strong>Ingredients:</strong> Cinnamon, nutmeg, black pepper, cloves, ginger</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -82,19 +75,12 @@
             <li><strong>Desserts:</strong> Add ½ - 1 to batters, dough, or custards for chai flavour</li>
             <li><strong>Finishing Spice:</strong> Sprinkle over whipped cream, fruit or warm drinks</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Creole Seasoning</h3>
-        <p class="price">N/A</p>
-      </div>
-      <div class="product-body">
-        <p>Vibrant, savoury, and full of Southern charm. It brings the bold flavours of New Orleans straight to your kitchen. This aromatic blend creates a bright, versatile profile that enhances everything from seafood and chicken to vegetables and soups.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="creole-seasoning" class="item" name="product">
+        <summary>Creole Seasoning</summary>
+        <div class="description">
+          <p>Vibrant, savoury, and full of Southern charm. It brings the bold flavours of New Orleans straight to your kitchen. This aromatic blend creates a bright, versatile profile that enhances everything from seafood and chicken to vegetables and soups.</p>
           <p><strong>Ingredients:</strong> Paprika, garlic powder, salt, onion powder, dried thyme, cayenne pepper, black pepper</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -103,19 +89,12 @@
             <li><strong>Marinade:</strong> Mix with olive oil, garlic, and lemon for a bright, flavourful marinade</li>
             <li><strong>Finishing Sprinkle:</strong> Add a pinch to cooked dishes for extra zest and aroma</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Curry Seasoning</h3>
-        <p class="price">N/A</p>
-      </div>
-      <div class="product-body">
-        <p>Aromatic, vibrant, and beautifully balanced. It brings the soulful warmth of classic curry dishes to your everyday cooking. It creates a rich, layered flavour profile that works across Indian, East Africa, Caribbean, and global cuisines.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="curry-seasoning" class="item" name="product">
+        <summary>Curry Seasoning</summary>
+        <div class="description">
+          <p>Aromatic, vibrant, and beautifully balanced. It brings the soulful warmth of classic curry dishes to your everyday cooking. It creates a rich, layered flavour profile that works across Indian, East Africa, Caribbean, and global cuisines.</p>
           <p><strong>Ingredients:</strong> Ground cardamom, cumin, coriander, turmeric, chili powder, black pepper, fennel</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -124,19 +103,12 @@
             <li><strong>Dry Rub:</strong> Coat meat, fish or vegetables before roasting or grilling</li>
             <li><strong>Finishing Touch:</strong> Sprinkle a pinch at the end for added aroma and colour</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Dhana Jeero Mix</h3>
-        <p class="price">$4.00 <span>4 oz bottle</span></p>
-      </div>
-      <div class="product-body">
-        <p>Earthy, aromatic, and beautifully balanced. It is a classic Gujarati staple that brings instant depth to everyday cooking. This blend delivers a warm, nutty citrus – spiced profile that enhances vegetables, daals, curries, and stir-fries.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="dhana-jeero-mix" class="item" name="product">
+        <summary>Dhana Jeero Mix</summary>
+        <div class="description">
+          <p>Earthy, aromatic, and beautifully balanced. It is a classic Gujarati staple that brings instant depth to everyday cooking. This blend delivers a warm, nutty citrus – spiced profile that enhances vegetables, daals, curries, and stir-fries.</p>
           <p><strong>Ingredients:</strong> Cumin, coriander</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -145,19 +117,12 @@
             <li><strong>Finishing Masala:</strong> Sprinkle at the end of cooking for a fresh, aromatic lift</li>
             <li><strong>Dry Rub:</strong> Use salt, turmeric, and chilli powder for quick vegetable seasoning</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Fish Masala</h3>
-        <p class="price">$6.00 <span>4 oz bottle</span></p>
-      </div>
-      <div class="product-body">
-        <p>Bright, aromatic, and beautifully balanced. It brings the vibrant flavours of coastal cooking straight to your kitchen. It creates a warm, citrusy, lightly smoky profile that complements all types of seafood.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="fish-masala" class="item" name="product">
+        <summary>Fish Masala</summary>
+        <div class="description">
+          <p>Bright, aromatic, and beautifully balanced. It brings the vibrant flavours of coastal cooking straight to your kitchen. It creates a warm, citrusy, lightly smoky profile that complements all types of seafood.</p>
           <p><strong>Ingredients:</strong> Coriander, turmeric, chilli powder, black pepper, cumin powder, fennel, fenugreek, ginger, garlic, mustard powder, curry leaves, salt.</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -166,19 +131,12 @@
             <li><strong>Marinade:</strong> Mix 1 tbsp seasoning with lemon juice, oil, and garlic for a quick marinade</li>
             <li><strong>Finishing Sprinkle:</strong> Add a pinch at the end for extra aroma and brightness</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Garam Masala</h3>
-        <p class="price">$4.00 <span>4 oz bottle</span></p>
-      </div>
-      <div class="product-body">
-        <p>Warm, fragrant, and beautifully balanced. It is a classic finishing spice that blend that brings depth and aroma to Indian cooking. This blend delivers a rich, comforting warmth without overpowering your dish</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="garam-masala" class="item" name="product">
+        <summary>Garam Masala</summary>
+        <div class="description">
+          <p>Warm, fragrant, and beautifully balanced. It is a classic finishing spice that blend that brings depth and aroma to Indian cooking. This blend delivers a rich, comforting warmth without overpowering your dish</p>
           <p><strong>Ingredients:</strong> Cinnamon, black pepper, clove, nutmeg, cardamom</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -187,19 +145,12 @@
             <li><strong>Everyday cooking:</strong> Use sparingly – its concentrated flavour shines best in small amounts</li>
             <li><strong>Finishing Masala:</strong> Add ¼ - ½ tsp at the end of cooking to preserve aroma</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Karahi Gosht Masala</h3>
-        <p class="price">N/A</p>
-      </div>
-      <div class="product-body">
-        <p>Bold, Savoury, and deeply aromatic. It captures the unmistakable flavour of traditional Pakistani and North Indian karahi cooking.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="karahi-gosht-masala" class="item" name="product">
+        <summary>Karahi Gosht Masala</summary>
+        <div class="description">
+          <p>Bold, Savoury, and deeply aromatic. It captures the unmistakable flavour of traditional Pakistani and North Indian karahi cooking.</p>
           <p><strong>Ingredients:</strong> Coriander, cumin, fennel, black pepper, cardamom, cloves, cinnamon, bay leaves, chilli powder, fenugreek, ginger, garlic, salt</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -208,61 +159,26 @@
             <li><strong>Karahi Base:</strong> Sauté ginger, garlic, and tomatoes until jammy, then add 1-2 tbsp seasoning</li>
             <li><strong>Finishing Masala:</strong> Sprinkle a pinch at the end for a fresh aroma and warmth.</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Kitchen King Masala</h3>
-        <p class="price">N/A</p>
-      </div>
-      <div class="product-body">
-        <p>Rich, Aromatic, and wonderfully versatile. This is your all-purpose Indian Seasoning for everyday cooking</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="kitchen-king-masala" class="item" name="product">
+        <summary>Kitchen King Masala</summary>
+        <div class="description">
+          <p>Rich, Aromatic, and wonderfully versatile. This is your all-purpose Indian Seasoning for everyday cooking</p>
           <p><strong>Ingredients:</strong> Nutmeg, cinnamon, cardamom, cumin, coriander, black pepper, cloves</p>
           <p><strong>Uses:</strong></p>
           <ul>
             <li><strong>Marinade:</strong> Mix with yogurt, garlic, and lemon for quick flavourful marinades.</li>
             <li><strong>Tadka:</strong> Add to hot oil with cumin, garlic, or mustard seeds for a fragrant tempering</li>
-            <li><strong>Everyday cooking:</strong> Add ½ - 1 tsp while during sautéing or simmering</li>
+            <li><strong>Everyday cooking:</strong> Add ½ - 1 tsp while sautéing or simmering</li>
             <li><strong>Finishing Masala:</strong> Sprinkle at the end of cooking for a fresh aromatic lift.</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Moroccan Spice Seasoning</h3>
-        <p class="price">N/A</p>
-      </div>
-      <div class="product-body">
-        <p>Warm, earthy, and beautifully aromatic. It captures the soulful flavours of North African cooking. This blend layers cumin, coriander, cinnamon, ginger, and sweet paprika with subtle floral and citrus notes for a rich, complex profile.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
-          <p><strong>Ingredients:</strong> Cumin powder, coriander, paprika, turmeric, ginger, cinnamon, allspice, nutmeg, black pepper, cardamom, cloves, salt</p>
-          <p><strong>Uses:</strong></p>
-          <ul>
-            <li><strong>Marinade:</strong> Mix with olive oil, lemon juice, and garlic for a bright, aromatic marinade</li>
-            <li><strong>Dry Rub:</strong> Coat meats or vegetables directly before grilling or baking</li>
-            <li><strong>Tagine Base:</strong> Add 1 – 2 tbsp while sautéing onions and garlic for depth and colour.</li>
-            <li><strong>Finishing Touch:</strong> Sprinkle over bowls, salad or roasted dishes for added warmth</li>
-          </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Lemon Pepper Seasoning</h3>
-        <p class="price">N/A</p>
-      </div>
-      <div class="product-body">
-        <p>Bright, zesty, and irresistibly aromatic. It brings a burst of sunshine to every dish. This seasoning delivers the perfect harmony of citrus and warmth.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="lemon-pepper-seasoning" class="item" name="product">
+        <summary>Lemon Pepper Seasoning</summary>
+        <div class="description">
+          <p>Bright, zesty, and irresistibly aromatic. It brings a burst of sunshine to every dish. This seasoning delivers the perfect harmony of citrus and warmth.</p>
           <p><strong>Ingredients:</strong> Black pepper, onion powder, thyme, salt, citric acid, turmeric</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -271,19 +187,26 @@
             <li><strong>Seasoning Base:</strong> Use in soup, sauce, or stir-fries for citrus-pepper depth</li>
             <li><strong>Finishing Sprinkle:</strong> Add a pinch to cooked dishes for a burst of fresh flavour</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Shish Kabab Seasoning</h3>
-        <p class="price">N/A</p>
-      </div>
-      <div class="product-body">
-        <p>Aromatic, smoky and perfectly balanced. It brings bold, savoury flavours of traditional kababs straight to your kitchen. This blend layers warm spices, herbs and subtle heat to create juicy, flavoured – packed kababs every time.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="moroccan-spice-blend" class="item" name="product">
+        <summary>Moroccan Spice Seasoning</summary>
+        <div class="description">
+          <p>Warm, earthy, and beautifully aromatic. It captures the soulful flavours of North African cooking. This blend layers cumin, coriander, cinnamon, ginger, and sweet paprika with subtle floral and citrus notes for a rich, complex profile.</p>
+          <p><strong>Ingredients:</strong> Cumin powder, coriander, paprika, turmeric, ginger, cinnamon, allspice, nutmeg, black pepper, cardamom, cloves, salt</p>
+          <p><strong>Uses:</strong></p>
+          <ul>
+            <li><strong>Marinade:</strong> Mix with olive oil, lemon juice, and garlic for a bright, aromatic marinade</li>
+            <li><strong>Dry Rub:</strong> Coat meats or vegetables directly before grilling or baking</li>
+            <li><strong>Tagine Base:</strong> Add 1 – 2 tbsp while sautéing onions and garlic for depth and colour.</li>
+            <li><strong>Finishing Touch:</strong> Sprinkle over bowls, salad or roasted dishes for added warmth</li>
+          </ul>
+        </div>
+      </details>
+      <details id="shish-kabab-seasoning" class="item" name="product">
+        <summary>Shish Kabab Seasoning</summary>
+        <div class="description">
+          <p>Aromatic, smoky and perfectly balanced. It brings bold, savoury flavours of traditional kababs straight to your kitchen. This blend layers warm spices, herbs and subtle heat to create juicy, flavoured – packed kababs every time.</p>
           <p><strong>Ingredients:</strong> Paprika, cumin, coriander, garlic powder, oregano, sumac, cinnamon, black pepper, salt</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -292,19 +215,12 @@
             <li><strong>Seekh Kababs:</strong> Add 1 – 2 tbsp to ground meat along with onions, herbs and binding</li>
             <li><strong>Finishing Touch:</strong> Add a pinch to kababs, dips, or roasted vegetables for extra aroma.</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Smoky Mango Rub</h3>
-        <p class="price">$6.00 <span>4 oz bottle</span></p>
-      </div>
-      <div class="product-body">
-        <p>Sweet, smoky, and irresistibly tangy. It brings a vibrant coastal energy to your cooking. Made with dried mango, smoked paprika, warm spices, and a touch of sweetness. This blend delivers a perfect balance of bright fruitiness and deep savoury smoke.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="smoky-mango-rub" class="item" name="product">
+        <summary>Smoky Mango Rub</summary>
+        <div class="description">
+          <p>Sweet, smoky, and irresistibly tangy. It brings a vibrant coastal energy to your cooking. Made with dried mango, smoked paprika, warm spices, and a touch of sweetness. This blend delivers a perfect balance of bright fruitiness and deep savoury smoke.</p>
           <p><strong>Ingredients:</strong> Dried mango, paprika, brown sugar, chili powder, cumin, coriander, garlic, onion, black pepper, salt, chipotle</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -313,19 +229,12 @@
             <li><strong>BBQ Glaze:</strong> Combine with honey or brown sugar for a sticky, smoky finish</li>
             <li><strong>Finishing Sprinkle:</strong> Add a pinch to bowls, tacos, or salads for extra brightness</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Tandoori Masala</h3>
-        <p class="price">$5.00 <span>4 oz bottle</span></p>
-      </div>
-      <div class="product-body">
-        <p>Smoky, vibrant, and deeply aromatic. It captures the classic flavours of North Indian tandoor cooking. This bold blend layers Kashmiri chilli wrapping spices and crushed fenugreek to create the perfect balance of colour, heat, and depth.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="tandoori-masala" class="item" name="product">
+        <summary>Tandoori Masala</summary>
+        <div class="description">
+          <p>Smoky, vibrant, and deeply aromatic. It captures the classic flavours of North Indian tandoor cooking. This bold blend layers Kashmiri chilli wrapping spices and crushed fenugreek to create the perfect balance of colour, heat, and depth.</p>
           <p><strong>Ingredients:</strong> Coriander, cumin, turmeric, chili powder, garam masala, ginger powder, garlic powder, black pepper, fenugreek, paprika, salt</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -334,19 +243,26 @@
             <li><strong>Curry Base:</strong> Add 1 tsp while sautéing onions and tomatoes for depth and colour.</li>
             <li><strong>Finishing Touch:</strong> Use as a final touch on wraps, bowls or roasted vegetables.</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Tikka Masala</h3>
-        <p class="price">$5.00 <span>4 oz bottle</span></p>
-      </div>
-      <div class="product-body">
-        <p>Rich, aromatic and beautifully balanced. It captures the essence of classic tikka dishes in a vibrant, ready to use blend. Layered with warm spices, gentle heat and subtle creaminess, this seasoning brings restaurant-style flavour to your home cooking.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="tex-mex-seasoning" class="item" name="product">
+        <summary>Tex-Mex Seasoning</summary>
+        <div class="description">
+          <p>Bold, smoky, and irresistibly savoury. It brings the vibrant spirit of southwestern cooking straight to your kitchen. This versatile blend layers, chilli, cumin, paprika, garlic and warm herbs to create the perfect balance of heat, depth and zest</p>
+          <p><strong>Ingredients:</strong> Chili powder, paprika, cumin powder, garlic powder, onion powder, oregano, black pepper, salt, cayenne pepper</p>
+          <p><strong>Uses:</strong></p>
+          <ul>
+            <li><strong>Dry Rub:</strong> Coat meats or vegetables generously before grilling or roasting</li>
+            <li><strong>Seasoning Base:</strong> Add to soups, stews, or chilli for depth and warmth</li>
+            <li><strong>Finish Sprinkle:</strong> Use as a final touch on tacos, bowls, or salads</li>
+            <li><strong>Marinade Mix:</strong> Combine with oil and lime juice for a quick, zesty marinade.</li>
+          </ul>
+        </div>
+      </details>
+      <details id="tikka-masala" class="item" name="product">
+        <summary>Tikka Masala</summary>
+        <div class="description">
+          <p>Rich, aromatic and beautifully balanced. It captures the essence of classic tikka dishes in a vibrant, ready to use blend. Layered with warm spices, gentle heat and subtle creaminess, this seasoning brings restaurant-style flavour to your home cooking.</p>
           <p><strong>Ingredients:</strong> Coriander, cumin, turmeric, paprika, chili powder, ginger, garlic, garam masala, fenugreek, black pepper, salt, mango powder</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -355,40 +271,12 @@
             <li><strong>Curry Base:</strong> Add 1 – 2 tbsp while cooking your sauce for depth and colour</li>
             <li><strong>Finishing Touch:</strong> Sprinkle over bowls, wraps or roasted vegetables.</li>
           </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Tex-Mex Seasoning</h3>
-        <p class="price">N/A</p>
-      </div>
-      <div class="product-body">
-        <p>Bold, smoky, and irresistibly savoury. It brings the vibrant spirit of southwestern cooking straight to your kitchen. This versatile blend layers, chilli, cumin, paprika, garlic and warm herbs to create the perfect balance of heat, depth and zest</p>
-        <details>
-          <summary>Ingredients and uses</summary>
-          <p><strong>Ingredients:</strong> Chili powder, paprika, cumin powder, garlic powder, onion powder, oregano, black pepper, salt, cayenne pepper</p>
-          <p><strong>Uses:</strong></p>
-          <ul>
-            <li><strong>Dry Rub:</strong> Coat meats for vegetables generously before grilling or roasting</li>
-            <li><strong>Seasoning Base:</strong> Add to soups, stews, or chilli for depth and warmth</li>
-            <li><strong>Finish Sprinkle:</strong> Use as a final touch on tacos, bowls, or salads</li>
-            <li><strong>Marinade Mix:</strong> Combine with oil and lime juice for a quick, zesty marinade.</li>
-          </ul>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Turmeric Powder</h3>
-        <p class="price">$4.00 <span>4 oz bottle</span></p>
-      </div>
-      <div class="product-body">
-        <p>Bright, earthy, and deeply aromatic. It delivers the rich golden hue essential to Indian, East African and global cooking traditions.</p>
-        <details>
-          <summary>Ingredients and uses</summary>
+        </div>
+      </details>
+      <details id="turmeric-powder" class="item" name="product">
+        <summary>Turmeric Powder</summary>
+        <div class="description">
+          <p>Bright, earthy, and deeply aromatic. It delivers the rich golden hue essential to Indian, East African and global cooking traditions.</p>
           <p><strong>Ingredients:</strong> Turmeric</p>
           <p><strong>Uses:</strong></p>
           <ul>
@@ -398,77 +286,49 @@
             <li><strong>Vegetables:</strong> Perfect for roasted cauliflower, potatoes, and stir-fries</li>
             <li><strong>Wellness Drinks:</strong> Stir into warm milk, smoothies, or teas for a nourishing boost</li>
           </ul>
-        </details>
-      </div>
+        </div>
+      </details>
     </div>
-  </div>
-
-  <h3 class="category" id="snacks">Indian Snacks</h3>
-  <div class="grid">
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Chevdo (spiced lentil mix)</h3>
-        <p class="price">$8.00 <span>500 g container</span></p>
-      </div>
-      <div class="product-body">
-        <p>Crispy, tangy, and irresistibly spiced. It is a classic East African-Gujarati snack mix crafted with golden potato crisps, crunchy lentils, puffed rice, nuts, and a signature blend of sweet-spiced masala. Each bite delivers the perfect balance of heat, citrus, and gentle sweetness.</p>
-        <details>
-          <summary>Ingredients</summary>
+  </section>
+  <section id="snacks" class="group">
+    <h2>Indian Snacks</h2>
+    <div class="items">
+      <details id="chevdo" class="item" name="product">
+        <summary>Chevdo (spiced lentil mix)</summary>
+        <div class="description">
+          <p>Crispy, tangy, and irresistibly spiced. It is a classic East African-Gujarati snack mix crafted with golden potato crisps, crunchy lentils, puffed rice, nuts, and a signature blend of sweet-spiced masala. Each bite delivers the perfect balance of heat, citrus, and gentle sweetness.</p>
           <p><strong>Ingredients:</strong> Puffed rice, split chana dal (spiced lentil), peanuts, cashews, almonds, raisins, hickory sticks, potato chips, turmeric, salt, red chilli pepper, sugar, citric acid</p>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Lemon-Chili Peanuts</h3>
-        <p class="price">N/A</p>
-      </div>
-      <div class="product-body">
-        <p>Zesty, spicy and irresistibly crunchy. It delivers the perfect balance of tangy citrus and bold heat. Each peanut is roasted to a golden crunch, then coated in a vibrant blend of lemon, chilli and savoury spices for a flavour that’s bright, addictive, and full of energy.</p>
-        <details>
-          <summary>Ingredients</summary>
+        </div>
+      </details>
+      <details id="lemon-chili-peanuts" class="item" name="product">
+        <summary>Lemon-Chili Peanuts</summary>
+        <div class="description">
+          <p>Zesty, spicy and irresistibly crunchy. It delivers the perfect balance of tangy citrus and bold heat. Each peanut is roasted to a golden crunch, then coated in a vibrant blend of lemon, chilli and savoury spices for a flavour that’s bright, addictive, and full of energy.</p>
           <p><strong>Ingredients:</strong> Peanuts, salt, citric acid, sugar</p>
-        </details>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Thepla</h3>
-        <p class="price">$0.75 <span>per piece</span></p>
-      </div>
-      <div class="product-body">
-        <p>Soft, savoury, and beautifully spiced. It celebrates a classic enjoyed across generations. Made with whole wheat flour, warm spices and hint of sweetness, our thepla is tender, flavourful and deeply nostalgic – echoing the flavours carried from Gujarat to East Africa.</p>
-        <details>
-          <summary>Ingredients</summary>
+        </div>
+      </details>
+      <details id="thepla" class="item" name="product">
+        <summary>Thepla</summary>
+        <div class="description">
+          <p>Soft, savoury, and beautifully spiced. It celebrates a classic enjoyed across generations. Made with whole wheat flour, warm spices and hint of sweetness, our thepla is tender, flavourful and deeply nostalgic – echoing the flavours carried from Gujarat to East Africa.</p>
           <p><strong>Ingredients:</strong> Whole Wheat flour, cane sugar, fennel seeds, milk, water, baking powder, cardamom, nutmeg</p>
-        </details>
-      </div>
+        </div>
+      </details>
     </div>
-  </div>
-
-  <h3 class="category" id="sweets">Indian Sweets</h3>
-  <div class="grid">
-    <div class="product-card">
-      <div class="product-head">
-        <h3>Pera/Penda/Peda</h3>
-        <p class="price">$11.00 <span>1 lb container</span></p>
-      </div>
-      <div class="product-body">
-        <p>Soft, creamy, and delicately sweet. It is a traditional Indian milk fudge crafted with slow-cooked milk solids, butter and cardamom. Each piece is smooth, rich and gently aromatic. Our penda delivers authentic flavour with a luxurious melt-in-the-mouth finish.</p>
-        <details>
-          <summary>Ingredients</summary>
+  </section>
+  <section id="sweets" class="group">
+    <h2>Indian Sweets</h2>
+    <div class="items">
+      <details id="pera" class="item" name="product">
+        <summary>Pera/Penda/Peda</summary>
+        <div class="description">
+          <p>Soft, creamy, and delicately sweet. It is a traditional Indian milk fudge crafted with slow-cooked milk solids, butter and cardamom. Each piece is smooth, rich and gently aromatic. Our penda delivers authentic flavour with a luxurious melt-in-the-mouth finish.</p>
           <p><strong>Ingredients:</strong> Milk powder, Sugar, Butter, Cardamom powder, Milk, Evaporated milk</p>
-        </details>
-      </div>
+        </div>
+      </details>
     </div>
-  </div>
-</div>
-
-<footer>
-  © Bahari Flavours  
-</footer>
-
+  </section>
+</main>
+<footer>© Bahari Flavours</footer>
 </body>
 </html>
