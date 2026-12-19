@@ -112,8 +112,23 @@ input:not([type=checkbox]) { background: white; border: 1px solid #adc9d8; paddi
   list-style: none;
 }
 summary::-webkit-details-marker { display: none; }
-.item summary::after { content: "+"; font-size: 1.3rem; color: var(--teal); }
-.item[open] summary::after { content: "−"; }
+.item summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  margin: 0 3px 4px 4px;
+  border-right: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal);
+  transform: rotate(45deg);
+}
+.item[open] summary::after {
+  transform: rotate(225deg);
+  margin-block: 4px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item summary::after { transition: transform .16s ease; }
+}
 .item[open] summary { background: #e7f6f8; border-radius: 10px 10px 0 0; }
 small { display: block; font-size: .8rem; font-weight: 400; color: #50697c; }
 .prices { flex-shrink: 0; margin-left: auto; font-size: .95rem; font-variant-numeric: tabular-nums; }
