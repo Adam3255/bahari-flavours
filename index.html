@@ -2,93 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bahari Flavours</title>
-  <link rel="stylesheet" href="style.css"> <!-- css style stuff -->
+  <link rel="stylesheet" href="style.css">
+  
 </head>
 <body>
-
-<nav>
-  <a href="index.html">Home</a>
-  <a href="products.html">Products</a> <!-- refrences the different page buttons-->
-  <a href="order.html">Order</a>
-</nav>
-
-<header class="hero">
-  <img src="bahari-logo.png" class="logo" alt="Bahari Flavours Logo">
-  <h1>Taste the Coast. Savour the Tradition.</h1>
-  <p class="tagline">Handcrafted spices, Indian snacks, chutneys, and achars inspired by coastal
-warmth and homecooked comfort.</p> <!-- copy and pasted from docx -->
-
-</header>
-
-<div class="container">
-  <h2>Our Signature Creations</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="images/spices.jpg"> <!-- wtvr I end up naming the file -->
-      <h3>Signature Spice Blends</h3>
-      <p>Bold, aromatic, and perfectly balanced. Your goto blends for everyday cooking and festive
-feasts.</p> <!-- copy and pasted from docx -->
-    </div>
-
-    <div class="card">
-      <img src="images/banana-snacks.jpg"> <!-- wtvr I end up naming the file -->
-      <h3>Chutneys &amp; Achars</h3>
-      <p>Tangy, spicy, sweet, and deeply comforting — traditional recipes with a fresh, coastal twist.</p> <!-- copy and pasted from docx -->
-    </div>
-
-    <div class="card">
-      <img src="images/chutney.jpg"> <!-- wtvr I end up naming the file -->
-      <h3>Indian Snacks</h3>
-      <p>Crispy, savoury, and addictive. Perfect for tea time, gatherings, or a quick flavourful bite.</p> <!-- copy and pasted from docx -->
-    </div>
+<header class="mast">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="bahari-logo.png" alt="Bahari Flavours home" width="150" height="69"></a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="products.html">Products</a>
+      <a href="order.html">Order</a>
+    </nav>
   </div>
-</div>
-
-<div class="container">
-  <img src="images/why.jpg">
-  <h2>Why Bahari Flavours</h2>
-  <h3>SmallBatch Craftsmanship</h3>
-  <p>Every jar and packet is made with intention, freshness, and uncompromising quality.</p>
-  <h3>Authentic Coastal Heritage</h3>
-  <p>Recipes inspired by the flavours of the coast — bright, bold, and deeply rooted.</p>
-  <h3>Real Ingredients, Real Flavour </h3>
-  <p>No shortcuts. No fillers. Just honest ingredients and unforgettable taste.</p>
-  <h3>Made with Love</h3>
-  <p>From our kitchen to yours, each product carries warmth, care, and tradition.</p>
-</div>
-
-<div class="container">
-  <!--i not typing img again-->
-  <h2>Our Story</h2>
-  <p><strong>Bahari means “of the sea,” and our flavours carry that spirit — vibrant, layered, and full
-of life.</strong> Born from a love of homecooked Indian food and coastal traditions, Bahari Flavours
-celebrates heritage through taste. We honour the recipes passed down through generations while
-crafting products that fit beautifully into modern kitchens.</p>
-</div>
-
-<div class="container">
-  <!--add img later-->
-  <h2>How to enjoy Bahari Flavours?</h2>
-  <p>Cook: Add depth to curries, dals, and stirfries.</p> 
-  <p>Snack: Enjoy our savoury bites anytime.</p>
-  <p>Dip: Pair chutneys with meals, snacks, or sandwiches.</p>
-  <p>Elevate: Turn simple dishes into flavourful favourites.</p>
-</div>
-
-<div class="container">
-  <!--add img later-->
-  <h2>Community &amp; Values</h2>
-  <p>We believe food is connection — to land, to memory, and to one another. Bahari Flavours is
-committed to ethical sourcing, cultural respect, and celebrating the diverse culinary traditions
-that shape our world.</p>
-</div>
-
-<footer>
-  © Bahari Flavours  
-  <br>
-  <a href="#">Instagram</a> | <a href="#">Facebook</a> <!-- these logos dont connect to a web site yet, since it doesn't exist -->
-</footer>
-
+</header>
+<main>
+  <section class="hero">
+    <h1>Taste the Coast.<br>Savour the Tradition.</h1>
+    <p>Handcrafted spices, Indian snacks, chutneys and achars inspired by coastal warmth and home cooking.</p>
+    <a class="cta" href="products.html">Explore products <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="wrap signature">
+    <h2>Our Signature Creations</h2>
+    <p>Start with our <a href="products.html#spices">spice blends</a> for a pot of chai or a tandoori marinade. Serve chutneys and achars alongside a meal, or try our <a href="products.html#snacks">Indian snacks</a> with afternoon tea.</p>
+  </section>
+  <section class="why">
+    <div class="wrap">
+      <h2>Why Bahari Flavours</h2>
+      <div class="values">
+        <div><h3>Small-Batch Craftsmanship</h3><p>Every jar and packet is made with care and a focus on freshness and quality.</p></div>
+        <div><h3>Authentic Coastal Heritage</h3><p>The bright, bold flavours of the coast inspire our recipes.</p></div>
+        <div><h3>Real Ingredients, Real Flavour</h3><p>No shortcuts. No fillers. Just honest ingredients and unforgettable taste.</p></div>
+        <div><h3>Made with Love</h3><p>From our kitchen to yours, each product carries warmth, care and tradition.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap story">
+    <div>
+      <h2>Our Story</h2>
+      <p><strong>Bahari means “of the sea.”</strong> Our flavours carry that spirit, vibrant, layered and full of life. Born from a love of home-cooked Indian food and coastal traditions, Bahari Flavours celebrates heritage through taste. We honour recipes passed down through generations while crafting products for modern kitchens.</p>
+      <h3>Community &amp; Values</h3>
+      <p>Food connects us to the land, to our memories and to one another. Bahari Flavours is committed to ethical sourcing, cultural respect and celebrating the diverse culinary traditions that shape our world.</p>
+    </div>
+    <section>
+      <h2>How to Enjoy Bahari Flavours</h2>
+      <p><strong>Cook</strong> with our spices to add depth to curries, dals and stir-fries.</p>
+      <p><strong>Snack</strong> on our savoury bites with a cup of chai.</p>
+      <p><strong>Dip</strong> into a chutney or spread it on a sandwich.</p>
+      <p><strong>Elevate</strong> simple dishes with a finishing sprinkle of spice.</p>
+      <a href="products.html">Browse all products →</a>
+    </section>
+  </div>
+</main>
+<footer>© Bahari Flavours</footer>
 </body>
 </html>
