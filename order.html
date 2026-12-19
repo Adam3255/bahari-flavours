@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Order | Bahari Flavours</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=13253ce5d1">
+  <script src="script.js?v=014e1d7f62" defer></script>
 </head>
 <body>
 <header class="mast">
@@ -28,16 +28,16 @@
     <h2>Place Your Order</h2>
     <form action="https://formspree.io/f/YOUR_FORM_ID" method="post">
       <div class="selected-box" aria-live="polite">
-        <strong>Your selection</strong>
+        <strong>Selected from the price list</strong>
         <p id="selected-empty">Tick items in the price list to add them here.</p>
         <ul id="selected-list"></ul>
         <p class="order-total">Total: $<span id="total">0.00</span></p>
-        <p id="na-note" hidden>Items marked N/A are excluded from the total. Ask for pricing.</p>
+        <p id="na-note" hidden>Items marked N/A are not included in the total.</p>
       </div>
       <input type="hidden" name="selected_items" id="selected-items">
       <label>Name <input type="text" name="name" autocomplete="name" required></label>
       <label>Email <input type="email" name="email" autocomplete="email" required></label>
-      <label>Phone number <input type="tel" name="phone" autocomplete="tel" required></label>
+      <label>Phone Number <input type="tel" name="phone" autocomplete="tel" required></label>
       <button type="submit" disabled>Submit Order</button>
       <p id="setup">Online ordering is not yet available. You can still calculate your total.</p>
     </form>
